@@ -102,6 +102,16 @@ window.PROJECTS = [
             "poster-rough"
           ]
         },
+        "storyboard": [
+          "storyboard-01",
+          "storyboard-02",
+          "storyboard-03",
+          "storyboard-04",
+          "storyboard-05",
+          "storyboard-06",
+          "storyboard-07",
+          "storyboard-08"
+        ],
         "gallery": [
           "character-01",
           "character-03",
@@ -591,7 +601,7 @@ window.PROJECTS = [
     "slug": "acting-reel",
     "kicker": "Acting Reel",
     "title": "Acting Reel",
-    "tagline": "개인작 · 집 위의 난파선 · 인간 캔 - 지속 가능한, 살코기",
+    "bar": false,
     "desc": "개인작 · 원화 <집 위의 난파선> · 원화 + 클린업 + 동화 <인간 캔 - 지속 가능한, 살코기>",
     "role": "원화 · 클린업 · 동화",
     "reel": {

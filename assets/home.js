@@ -325,7 +325,8 @@
   function details(c, k) {
     var slug = c.parts[k], p = bySlug[slug] || {};
     var roles = (p.role || '').split(' · ').filter(function (r) { return r && r !== '개인 작업'; });
-    var h = '<div class="d-bar' + (nameBgUrl(slug) ? ' on-pic' : '') + '"><span class="d-tag">' + esc(p.tagline || p.kicker || '') + '</span>' +
+    var h = p.bar === false ? '' :   // bar: false = no black bar (the acting reel, 11/29 user)
+      '<div class="d-bar' + (nameBgUrl(slug) ? ' on-pic' : '') + '"><span class="d-tag">' + esc(p.tagline || p.kicker || '') + '</span>' +
       '<span class="d-did">' + roles.map(esc).join('<i>|</i>') + '</span></div>';
     if (c.parts.length > 1) {
       h += '<div class="d-switch">' + c.parts.map(function (s, j) {
@@ -355,9 +356,9 @@
         encodeURIComponent(p.film) + '?rel=0" title="' + esc((p.title || slug) + ' 전체 영상') + '" loading="lazy"' +
         ' allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>';
     }
-    if (p.reel) {   // footage kept on this site with its sound (the acting reel, 11/29 user): plays only when pressed
+    if (p.reel) {   // footage kept on this site with its sound (the acting reel, 11/29 user): plays only when pressed, right under the name with no label
       var rs = p.reel.size || [16, 9];
-      h += '<section class="d-sec"><p class="d-label">Reel</p><div class="d-film" style="aspect-ratio:' + rs[0] + '/' + rs[1] + '"><video src="' + esc(p.reel.src) + '"' +
+      h += '<section class="d-sec d-reel"><div class="d-film" style="aspect-ratio:' + rs[0] + '/' + rs[1] + '"><video src="' + esc(p.reel.src) + '"' +
         (p.reel.poster ? ' poster="' + esc(p.reel.poster) + '"' : '') + ' controls playsinline preload="metadata"></video></div></section>';
     }
     if (p.versions && p.versions.length) {
@@ -389,6 +390,8 @@
     if (heroes.length > 1) {   // several main pictures (posters): side by side, one height, on one panel (11/26 user)
       h += '<div class="d-main pair">' + heroes.map(function (n) { return pic(n); }).join('') + '</div>';
     } else if (heroes.length) h += '<div class="d-main">' + pic(heroes[0]) + '</div>';
+    var sb = (p.storyboard || []).map(function (n) { return full(n, slug); });   // storyboard pages, in order, over the gallery (11/29 user)
+    if (sb.length) h += '<section class="d-sec"><p class="d-label">Storyboard</p><div class="d-rows d-sb">' + sb.map(function (n) { return pic(n); }).join('') + '</div></section>';
     var sk = (p.sketches || []).map(function (n) { return full(n, slug); });
     if (sk.length) h += '<section class="d-sec"><p class="d-label">Sketches</p><div class="d-sketches">' + sk.map(function (n) { return pic(n); }).join('') + '</div></section>';
     var ga = (p.gallery || []).map(function (n) { return full(n, slug); });
