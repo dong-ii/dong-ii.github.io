@@ -583,5 +583,19 @@ window.PROJECTS = [
       "drawing-08"
     ],
     "color": "#efe9df"
+  },
+  {
+    "slug": "acting-reel",
+    "kicker": "Acting Reel",
+    "title": "Acting Reel",
+    "tagline": "개인작 · 집 위의 난파선 · 인간 캔 - 지속 가능한, 살코기",
+    "desc": "개인작 · 원화 <집 위의 난파선> · 원화 + 클린업 + 동화 <인간 캔 - 지속 가능한, 살코기>",
+    "role": "원화 · 클린업 · 동화",
+    "reel": {
+      "src": "video/acting-reel/acting-reel.mp4",
+      "poster": "video/acting-reel/acting-reel.webp",
+      "size": [1920, 1080]
+    },
+    "color": "#efe9df"
   }
 ];

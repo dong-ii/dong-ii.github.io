@@ -23,8 +23,11 @@
   // at: when each part starts in the clip (s). pic: the picture shown (also the clip's look before it plays).
   // title / year: for a work that is not in data/projects.js; page: false when it has no project page yet (no link).
   // open: 'unfold' = the picture comes to the middle with the work's other pictures stacked behind it, and scrolling
-  // brings the next one to the front (unfoldOpen), instead of the card turning over.
-  var CARDS = [
+  // brings the next one to the front (unfoldOpen), instead of the card turning over. more: what joins that stack after
+  // the work's own pictures, in order: a work's slug (all its pictures) or one picture ('work/picture'), never twice
+  // (the Drawing card of /animation, 11/29 user: the uncoloured character sketches before the coloured ones).
+  // /animation (2D animator portfolio, 11/29 user) brings its own cards in data/version-animation.js
+  var CARDS = window.VERSION_CARDS || [
     { parts: ['metaverse'], cat: 'game', clip: 'metaverse', pic: 'video/tiles/metaverse.webp', w: 2, h: 3 },
     { parts: ['asteroid'], cat: 'animation', clip: 'asteroid', pic: 'img/asteroid/scene-moon-s.webp', w: 1, h: 2 },
     { parts: ['snow-goblin'], cat: 'animation', clip: 'snow-goblin', pic: 'img/snow-goblin/scene-forest-s.webp', w: 1, h: 2 },
@@ -188,7 +191,7 @@
   // the times of day (one place as the light changes), story (기획 의도 · 줄거리), the whole film (YouTube), the poster with its sketches, versions (Ver 1 → Ver 2 → …), turntables (characters turning,
   // same scale), process pictures, footage, the main picture, sketches, the gallery, then the process steps (a title over
   // a row of pictures). Pictures in rows share one height, so many pictures stay small and tidy; click one to see it big.
-  function heroName(c, k) { var s = c.parts[k]; return (bySlug[s] || {}).title || s; }
+  function heroName(c, k) { var s = c.parts[k]; return (c.parts.length === 1 && c.title) || (bySlug[s] || {}).title || s; }
   // a picture behind the name at the top (projects.js nameBg; nameBgAt = which part shows, nameBgDim = how much darker for a
   // light picture; 11/25 user): the name and the bar's words are white on it. Phones get the smaller copy.
   function nameBgUrl(slug) {
@@ -352,6 +355,11 @@
         encodeURIComponent(p.film) + '?rel=0" title="' + esc((p.title || slug) + ' 전체 영상') + '" loading="lazy"' +
         ' allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>';
     }
+    if (p.reel) {   // footage kept on this site with its sound (the acting reel, 11/29 user): plays only when pressed
+      var rs = p.reel.size || [16, 9];
+      h += '<section class="d-sec"><p class="d-label">Reel</p><div class="d-film" style="aspect-ratio:' + rs[0] + '/' + rs[1] + '"><video src="' + esc(p.reel.src) + '"' +
+        (p.reel.poster ? ' poster="' + esc(p.reel.poster) + '"' : '') + ' controls playsinline preload="metadata"></video></div></section>';
+    }
     if (p.versions && p.versions.length) {
       h += '<section class="d-sec"><p class="d-label">Version</p><div class="d-vers">' + p.versions.map(function (n, j) {
         return (j ? ARROW_R : '') + '<figure><figcaption>Ver ' + (j + 1) + '</figcaption>' + pic(full(n, slug)) + '</figure>';
@@ -385,6 +393,9 @@
     if (sk.length) h += '<section class="d-sec"><p class="d-label">Sketches</p><div class="d-sketches">' + sk.map(function (n) { return pic(n); }).join('') + '</div></section>';
     var ga = (p.gallery || []).map(function (n) { return full(n, slug); });
     if (ga.length) h += '<section class="d-sec"><p class="d-label">Gallery</p><div class="d-rows">' + ga.map(function (n) { return pic(n); }).join('') + '</div></section>';
+    // Portfolio with AI work only (the first address reads data/projects-ai.js, portfolio.html doesn't; 11/28 user): the AI-made work of a project that used AI
+    var ai = ((window.AI_WORKS || {})[slug] || {}).pics || [];
+    if (ai.length) h += '<section class="d-sec"><p class="d-label">AI Work</p><div class="d-rows">' + ai.map(function (n) { return pic(full(n, slug)); }).join('') + '</div></section>';
     if (p.steps && p.steps.length) {   // each step: its title, then its pictures in rows of one height (or a grid of `cols`)
       h += '<section class="d-sec"><p class="d-label">Process</p>' + p.steps.map(function (s) {
         var pics = (s.pics || []).map(function (n) { return pic(full(n, slug)); }).join('');
@@ -531,12 +542,15 @@
   // peeking out. A click on the front one shows it big, on the next one brings it forward; a click anywhere else, or
   // the ×, closes. Closing sends the card's own picture home.
   var STEP = reduce ? 0 : 760, SPRING = 'cubic-bezier(.3, 1.32, .5, 1)';   // settles with a small give
-  function deckNames(c, k) {   // the pictures behind the card's own one, in order
-    var slug = c.parts[k], p = bySlug[slug] || {}, own = c.pic.replace(/-s\.webp$/, '.webp'), seen = {}, names = [];
-    [].concat(p.hero || [], p.picks || [], p.gallery || [], p.sketches || []).forEach(function (n) {
-      if (!n) return;
-      var u = 'img/' + full(n, slug) + '.webp';
-      if (!seen[u] && u !== own) { seen[u] = 1; names.push(u); }
+  function deckNames(c, k) {   // the pictures behind the card's own one, in order (then those of the works in c.more)
+    var own = c.pic.replace(/-s\.webp$/, '.webp'), seen = {}, names = [];
+    function add(u) { if (!seen[u] && u !== own) { seen[u] = 1; names.push(u); } }
+    [c.parts[k]].concat(c.more || []).forEach(function (m) {
+      if (m.indexOf('/') >= 0) return add('img/' + m + '.webp');
+      var p = bySlug[m] || {};
+      [].concat(p.hero || [], p.picks || [], p.gallery || [], p.sketches || []).forEach(function (n) {
+        if (n) add('img/' + full(n, m) + '.webp');
+      });
     });
     return names;
   }

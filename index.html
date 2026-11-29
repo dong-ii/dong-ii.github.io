@@ -81,6 +81,10 @@
 
 <script src="data/projects.js"></script>
 <script src="data/sizes.js"></script>
+<script>/* 이 파일은 portfolio.html(AI 작업물 없는 기본)과 animation.html(2D 애니메이터 작화)로도 올라감. 첫 주소에서만 AI 작업물 목록을, /animation에서만 작화 버전의 카드 목록을 더 읽음 */
+(function () { var m = /\/(portfolio|animation)(\.html)?$/.exec(location.pathname), v = m ? m[1] : '';
+  if (!v) document.write('<script src="data/projects-ai.js"><\/script>');
+  if (v === 'animation') document.write('<script src="data/version-animation.js"><\/script>'); })();</script>
 <script src="assets/home.js"></script>
 </body>
 </html>

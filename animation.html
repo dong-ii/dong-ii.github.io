@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 검색 결과에 나오지 않게 하는 표시입니다. 검색에 나오게 하려면 이 줄을 지우세요(about.html, work.html에도 있음). -->
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Kim Gaeun · Illustration &amp; Animation</title>
+<meta name="description" content="2D Animation · Character Design · Illustration">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/home.css">
+<!-- 첫 화면 제목과 About의 글꼴(학교안심 은하수 R)을 미리 받아 제목이 바로 그 글꼴로 보이게 합니다 -->
+<link rel="preload" href="assets/fonts/HakgyoansimEunhasuR.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="home" id="top">
+<!-- 첫 화면: 작품 카드가 바로 보입니다(크기가 다른 둥근 카드, assets/home.js의 CARDS).
+     애니메이션·게임 카드는 짧은 영상이 소리 없이 반복 재생됩니다(video/tiles, tools/make_tile_clips.py).
+     카드 위 분류·제목·연도는 마우스를 올렸을 때만 보입니다(마우스가 없는 휴대폰은 늘 보임).
+     아래로 내리면 한 화면씩 넘어가듯 About me 화면이 나옵니다(넓은 화면). -->
+<header class="nav">
+  <a class="pill" href="#works" data-go="works">Works</a>
+  <a class="pill" href="#about" data-go="about">About</a>
+</header>
+
+<main id="works">
+  <h1 class="title">Portfolio <span class="yr">2026</span></h1>
+  <div class="grid" id="cards" aria-label="작품"></div>
+  <noscript><p class="noscript">작품을 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+</main>
+
+<!-- About me: PPT "김가은_프로젝트_포트폴리오_모스테입스" 25쪽 About Me를 옮긴 화면입니다(11/25 사용자 요청).
+     제목은 첫 화면 Portfolio와 같은 모양(11/26 사용자 요청, 옆의 작은 글씨는 "이력서").
+     "열기"는 구글 드라이브에 "링크가 있는 사용자 보기"로 올린 이력서 PDF(바탕화면 취업\김가은_이력서_자기소개서_1-2쪽.pdf)를 새 창으로 엽니다.
+     PDF는 공개 저장소에 남지 않게 사이트에 올리지 않습니다(11/26 사용자 결정). 드라이브에서 공유를 끄거나 파일을 바꾸면 사이트를
+     다시 올리지 않아도 바로 반영됩니다. 다른 파일로 바꾸려면 아래 href의 드라이브 링크만 바꿉니다.
+     아래는 글을 줄인 깔끔한 화면(11/26 사용자 요청): 왼쪽 얼굴 손그림과 이름, 오른쪽 Experience(마지막 경력 + 학력) · Tool(프로그램 아이콘 +
+     할 수 있는 작업 #태그) · Contact. 넓은 화면은 두 칸, 휴대폰은 위에서 아래로.
+     그림: assets/about/ (원본은 originals/about/), 글꼴: 학교안심 은하수 R(OFL), 이름은 그리운X국한박 사랑스러운 -->
+<section class="about" id="about" aria-label="About me">
+  <h2 class="title">About Me <span class="yr">이력서</span><a class="cv-open" href="https://drive.google.com/file/d/1wEvxvTp4pbRzm6j-t6vD1tQ0nnaScIDE/view?usp=sharing" target="_blank" rel="noopener" aria-label="이력서 PDF 새 창으로 열기">열기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></h2>
+  <div class="ab-body">
+    <figure class="ab-me ab-in">
+      <img src="assets/about/face.webp" width="680" height="658" alt="김가은 얼굴 손그림">
+      <figcaption>KIM GAEUN</figcaption>
+    </figure>
+    <div class="ab-info">
+      <section class="ab-exp ab-in">
+        <h3>Experience</h3>
+        <ul>
+          <li><span>2025.03 – 2026.08</span>청담미디어 CeREELs 애니메이션팀</li>
+          <li><span>2025.02</span>청강문화산업대학교 애니메이션스쿨(심화) 졸업</li>
+        </ul>
+      </section>
+      <section class="ab-tool ab-in">
+        <h3>Tool</h3>
+        <ul class="ab-icons">
+          <li><img src="assets/about/skill-clip-studio.webp" width="256" height="256" alt="Clip Studio"></li>
+          <li><img src="assets/about/skill-photoshop.webp" width="256" height="256" alt="Photoshop"></li>
+          <li><img src="assets/about/skill-after-effects.webp" width="256" height="256" alt="After Effects"></li>
+          <li><img src="assets/about/skill-premiere-pro.webp" width="256" height="256" alt="Premiere Pro"></li>
+          <li><img src="assets/about/skill-illustrator.webp" width="256" height="256" alt="Illustrator"></li>
+          <li><img src="assets/about/skill-storyboard-pro.webp" width="256" height="256" alt="Storyboard Pro"></li>
+        </ul>
+        <!-- 할 수 있는 작업: 예전 What I do·Also에 있던 것들에서 골랐습니다. 넣고 빼려면 li 한 줄씩 -->
+        <ul class="ab-tags">
+          <li>#애니메이션</li><li>#컷아웃 애니메이션</li><li>#캐릭터 디자인</li><li>#배경 디자인</li><li>#스토리보드</li><li>#컨셉아트</li>
+          <li>#포스터 디자인</li><li>#영상 편집</li><li>#3D</li><li>#메타버스</li>
+        </ul>
+      </section>
+      <section class="ab-contact ab-in" id="contact">
+        <h3>Contact</h3>
+        <!-- 이메일은 자동 수집을 줄이려고 버튼을 눌러야 보이게 했습니다(about.html과 같은 주소). -->
+        <button class="reveal" type="button" data-user="kgaeun369" data-domain="naver.com">이메일 보기</button>
+      </section>
+    </div>
+  </div>
+</section>
+
+<script src="data/projects.js"></script>
+<script src="data/sizes.js"></script>
+<script>/* 이 파일은 portfolio.html(AI 작업물 없는 기본)과 animation.html(2D 애니메이터 작화)로도 올라감. 첫 주소에서만 AI 작업물 목록을, /animation에서만 작화 버전의 카드 목록을 더 읽음 */
+(function () { var m = /\/(portfolio|animation)(\.html)?$/.exec(location.pathname), v = m ? m[1] : '';
+  if (!v) document.write('<script src="data/projects-ai.js"><\/script>');
+  if (v === 'animation') document.write('<script src="data/version-animation.js"><\/script>'); })();</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
