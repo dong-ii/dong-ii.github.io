@@ -291,7 +291,10 @@ html.d-open { overflow: hidden; }
 /* the whole film */
 .d-film { aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: #000; }
 .d-film iframe, .d-film video { display: block; width: 100%; height: 100%; border: 0; }
-.d-reel { margin-top: 8px; }   /* the acting reel: the video right under the name, no black bar or label (11/29 user) */
+.d-reel { margin-top: 8px; }
+/* AI Work's finished episodes (vertical shorts) under its pictures: four side by side, looping without sound (11/30 user) */
+.d-aivids { display: grid; grid-template-columns: repeat(4, minmax(0, 180px)); gap: 10px; margin-top: 10px; }   /* smaller, from the left like the pictures above (11/30 user) */
+.d-aivids video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: var(--card); }   /* the acting reel: the video right under the name, no black bar or label (11/29 user) */
 /* process steps: a small title over each step's pictures */
 .d-step + .d-step { margin-top: 30px; }
 .lbx { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 3vmin; background: rgba(20, 19, 17, .92); cursor: zoom-out; }
@@ -317,6 +320,7 @@ html.d-open { overflow: hidden; }
   .d-sketches img { height: 120px; }
   .d-rows { --rh: 90px; gap: 6px; }   /* two 16:9 stills side by side on a phone */
   .d-rows.d-sb { --rh: 150px; }   /* storyboard: two pages a row on a phone */
+  .d-aivids { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .d-cols { gap: 6px; }
   .d-story { grid-template-columns: 1fr; }
   .d-dress { grid-template-columns: 1fr; }

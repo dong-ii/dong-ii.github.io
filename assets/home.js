@@ -392,13 +392,23 @@
     } else if (heroes.length) h += '<div class="d-main">' + pic(heroes[0]) + '</div>';
     var sb = (p.storyboard || []).map(function (n) { return full(n, slug); });   // storyboard pages, in order, over the gallery (11/29 user)
     if (sb.length) h += '<section class="d-sec"><p class="d-label">Storyboard</p><div class="d-rows d-sb">' + sb.map(function (n) { return pic(n); }).join('') + '</div></section>';
+    // Portfolio with AI work only (the first address reads data/projects-ai.js, portfolio.html doesn't; 11/28 user): the AI-made work of a project that used AI.
+    // It goes right under the project's Assets (the hand-made characters and backgrounds, 11/30 user), or after the Gallery if there are none.
+    var aiw = (window.AI_WORKS || {})[slug] || {}, ai = aiw.pics || [], aiv = aiw.videos || [];
+    // under the pictures, finished episodes loop without sound like the clips on the cards: they load and play only while on screen (11/30 user)
+    var aiVids = aiv.length ? '<div class="d-aivids">' + aiv.map(function (n) {
+      var b = 'video/' + slug + '/' + n;
+      return '<video data-src="' + esc(b) + '.mp4" poster="' + esc(b) + '.webp" muted loop playsinline preload="none" aria-hidden="true"></video>';
+    }).join('') + '</div>' : '';
+    var aiHtml = (ai.length || aiv.length) ? '<section class="d-sec"><p class="d-label">AI Work</p>' +
+      (ai.length ? '<div class="d-rows">' + ai.map(function (n) { return pic(full(n, slug)); }).join('') + '</div>' : '') + aiVids + '</section>' : '';
+    var as = (p.assets || []).map(function (n) { return full(n, slug); });   // characters and backgrounds made for the series, apart from the gallery (11/30 user)
+    if (as.length) h += '<section class="d-sec"><p class="d-label">Assets</p><div class="d-rows">' + as.map(function (n) { return pic(n); }).join('') + '</div></section>' + aiHtml;
     var sk = (p.sketches || []).map(function (n) { return full(n, slug); });
     if (sk.length) h += '<section class="d-sec"><p class="d-label">Sketches</p><div class="d-sketches">' + sk.map(function (n) { return pic(n); }).join('') + '</div></section>';
     var ga = (p.gallery || []).map(function (n) { return full(n, slug); });
     if (ga.length) h += '<section class="d-sec"><p class="d-label">Gallery</p><div class="d-rows">' + ga.map(function (n) { return pic(n); }).join('') + '</div></section>';
-    // Portfolio with AI work only (the first address reads data/projects-ai.js, portfolio.html doesn't; 11/28 user): the AI-made work of a project that used AI
-    var ai = ((window.AI_WORKS || {})[slug] || {}).pics || [];
-    if (ai.length) h += '<section class="d-sec"><p class="d-label">AI Work</p><div class="d-rows">' + ai.map(function (n) { return pic(full(n, slug)); }).join('') + '</div></section>';
+    if (!as.length) h += aiHtml;
     if (p.steps && p.steps.length) {   // each step: its title, then its pictures in rows of one height (or a grid of `cols`)
       h += '<section class="d-sec"><p class="d-label">Process</p>' + p.steps.map(function (s) {
         var pics = (s.pics || []).map(function (n) { return pic(full(n, slug)); }).join('');
@@ -482,6 +492,7 @@
     [].forEach.call(el.querySelectorAll('.d-name'), function (n) { nameTo(n, c, k); });
     document.body.appendChild(el);
     initDress(el, (bySlug[c.parts[k]] || {}).dressup);
+    if (io) [].forEach.call(el.querySelectorAll('.d-aivids video[data-src]'), function (v) { io.observe(v); });
     document.documentElement.classList.add('d-open');
     var panel = el.querySelector('.d-panel'), flipEl = el.querySelector('.d-flip');
     // the clips rest while the details are open (the card's own clip keeps playing until it has turned)
@@ -529,6 +540,7 @@
   function closed(o) {   // the card is back in its place
     o.card.insertBefore(o.media, o.card.firstChild);
     o.card.classList.remove('away');
+    if (io) [].forEach.call(o.el.querySelectorAll('.d-aivids video'), function (v) { io.unobserve(v); });
     o.el.remove();
     document.documentElement.classList.remove('d-open');
     o.playing.forEach(function (v) { if (v !== o.media) play(v); });

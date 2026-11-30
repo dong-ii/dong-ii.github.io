@@ -112,7 +112,7 @@ window.PROJECTS = [
           "storyboard-07",
           "storyboard-08"
         ],
-        "gallery": [
+        "assets": [
           "character-01",
           "character-03",
           "character-04",
@@ -139,7 +139,9 @@ window.PROJECTS = [
           "background-09",
           "background-10",
           "background-11",
-          "background-12",
+          "background-12"
+        ],
+        "gallery": [
           "boardgame-01",
           "boardgame-02",
           "boardgame-03",
