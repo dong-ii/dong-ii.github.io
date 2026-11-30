@@ -32,7 +32,7 @@
 </main>
 
 <!-- About me: PPT "김가은_프로젝트_포트폴리오_모스테입스" 25쪽 About Me를 옮긴 화면입니다(11/25 사용자 요청).
-     제목은 첫 화면 Portfolio와 같은 모양(11/26 사용자 요청, 옆의 작은 글씨는 "이력서"). /animation에서는 "이력서"와 "열기"를 뺌(아래 끝 스크립트, 11/29).
+     제목은 첫 화면 Portfolio와 같은 모양(11/26 사용자 요청, 옆의 작은 글씨는 "이력서"). "이력서"와 "열기"는 /portfolio에만 보임(첫 주소·/animation에서는 아래 끝 스크립트가 뺌, 11/29·11/30).
      "열기"는 구글 드라이브에 "링크가 있는 사용자 보기"로 올린 이력서 PDF(바탕화면 취업\김가은_이력서_자기소개서_1-2쪽.pdf)를 새 창으로 엽니다.
      PDF는 공개 저장소에 남지 않게 사이트에 올리지 않습니다(11/26 사용자 결정). 드라이브에서 공유를 끄거나 파일을 바꾸면 사이트를
      다시 올리지 않아도 바로 반영됩니다. 다른 파일로 바꾸려면 아래 href의 드라이브 링크만 바꿉니다.
@@ -81,13 +81,12 @@
 <script src="data/projects.js"></script>
 <script src="data/sizes.js"></script>
 <script>/* 이 파일은 portfolio.html(AI 작업물 없는 기본)과 animation.html(2D 애니메이터 작화)로도 올라감. 첫 주소에서만 AI 작업물 목록을, /animation에서만 작화 버전의 카드 목록을 더 읽음.
-   /animation에서는 About 제목 옆 "이력서" 글씨와 "열기" 링크도 뺌(11/29 사용자 요청) */
+   About 제목 옆 "이력서" 글씨와 "열기" 링크는 /portfolio에만 남김: /animation(11/29 사용자 요청)과 첫 주소(11/30 사용자 요청)에서는 뺌 */
 (function () { var m = /\/(portfolio|animation)(\.html)?$/.exec(location.pathname), v = m ? m[1] : '';
   if (!v) document.write('<script src="data/projects-ai.js"><\/script>');
-  if (v === 'animation') {
-    document.write('<script src="data/version-animation.js"><\/script>');
-    [].forEach.call(document.querySelectorAll('#about > .title .yr, #about > .title .cv-open'), function (e) { e.parentNode.removeChild(e); });
-  } })();</script>
+  if (v === 'animation') document.write('<script src="data/version-animation.js"><\/script>');
+  if (v !== 'portfolio') [].forEach.call(document.querySelectorAll('#about > .title .yr, #about > .title .cv-open'), function (e) { e.parentNode.removeChild(e); });
+})();</script>
 <script src="assets/home.js"></script>
 </body>
 </html>

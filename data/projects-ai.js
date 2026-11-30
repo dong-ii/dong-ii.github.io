@@ -7,7 +7,7 @@
    deploy.ps1이 = 뒤 내용을 JSON으로 읽으므로 이 주석에 중괄호나 슬래시 두 개 주석을 쓰지 않습니다. */
 window.AI_WORKS = {
   "odie-seoul-inferno": {
-    "pics": ["ai-s4e1-c07", "ai-s4e1-c22", "ai-s4e1-c11a", "ai-s4e1-c29a", "ai-s4e1-c29-01", "ai-s4e2-c04a"],
+    "pics": ["ai-s4e1-c07", "ai-s4e1-c22", "ai-s4e1-c11a", "ai-s4e1-c29a", "ai-s4e1-c29-01", "ai-s4e2-c04a", "ai-s4e8-c23a"],
     "videos": ["ai-s4e2", "ai-s4e3", "ai-s4e5", "ai-s4e6"]
   }
 };

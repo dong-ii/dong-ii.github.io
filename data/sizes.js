@@ -210,6 +210,7 @@ window.IMG_SIZES = {
   "odie-seoul-inferno/ai-s4e1-c29-01": [1080, 1920],
   "odie-seoul-inferno/ai-s4e1-c29a": [1333, 2000],
   "odie-seoul-inferno/ai-s4e2-c04a": [1080, 1920],
+  "odie-seoul-inferno/ai-s4e8-c23a": [1080, 1920],
   "odie-seoul-inferno/background-01": [1400, 897],
   "odie-seoul-inferno/background-02": [1400, 933],
   "odie-seoul-inferno/background-03": [1400, 933],
