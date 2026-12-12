@@ -281,6 +281,10 @@ html.d-open { overflow: hidden; }
 .d-rows .d-pic { flex: var(--ar) 1 calc(var(--ar) * var(--rh)); width: auto; min-width: 0; }
 .d-rows.d-sb { --rh: 262px; }   /* storyboard pages bigger than gallery pictures, so the drawings read: four a row at full width (11/29) */
 .d-rows .d-pic, .d-cols .d-pic, .d-sketches .d-pic { border-radius: 10px; background: var(--card); }
+/* Drawing (home.js galleryHtml, 12/12 user): nothing but the pictures, no name, over the window's whole width;
+   the row height follows that width, so five or so show at once whatever the screen */
+.d-gal { --inset: var(--side); margin-top: clamp(28px, 5cqh, 48px); }
+.d-gal .d-rows { --rh: 13cqw; }
 .d-cols { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 10px; align-items: start; max-width: 880px; }
 /* story: a line from the film, then 기획 의도 and 줄거리 side by side */
 .d-logline { margin: 0 0 22px; max-width: 30em; font: 700 clamp(20px, 2.1vw, 28px)/1.4 "Noto Sans KR", sans-serif; letter-spacing: -.02em; }
@@ -320,6 +324,8 @@ html.d-open { overflow: hidden; }
   .d-sketches img { height: 120px; }
   .d-rows { --rh: 90px; gap: 6px; }   /* two 16:9 stills side by side on a phone */
   .d-rows.d-sb { --rh: 150px; }   /* storyboard: two pages a row on a phone */
+  .d-gal { margin-top: calc(var(--g) + 62px); }   /* the first row starts under the × */
+  .d-gal .d-rows { --rh: 28cqw; }   /* low enough that a tall picture shares its row instead of filling the screen alone */
   .d-aivids { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .d-cols { gap: 6px; }
   .d-story { grid-template-columns: 1fr; }

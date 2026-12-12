@@ -26,6 +26,9 @@
   // brings the next one to the front (unfoldOpen), instead of the card turning over. more: what joins that stack after
   // the work's own pictures, in order: a work's slug (all its pictures) or one picture ('work/picture'), never twice
   // (the Drawing card of /animation, 11/29 user: the uncoloured character sketches before the coloured ones).
+  // open: 'gallery' = the card turns over like the others, and the window holds all those pictures at once, in rows, to
+  // scroll down through (galleryHtml; the Drawing card, 12/12 user). shape: the work whose card gives the window its
+  // shape, when the card's own is too flat for it (the Drawing window is as big as the Acting Reel's and Odie's).
   // /animation (2D animator portfolio, 11/29 user) brings its own cards in data/version-animation.js
   var CARDS = window.VERSION_CARDS || [
     { parts: ['metaverse'], cat: 'game', clip: 'metaverse', pic: 'video/tiles/metaverse.webp', w: 2, h: 3 },
@@ -322,7 +325,14 @@
     show();
   }
   function paras(t) { return String(t).split('\n\n').map(function (x) { return '<p>' + esc(x) + '</p>'; }).join(''); }
+  // every picture of the card (its own first, then deckNames), in rows that share one height; the window shows no name
+  function galleryHtml(c, k) {
+    return '<div class="d-sec d-gal"><div class="d-rows">' + [c.pic.replace(/-s\.webp$/, '.webp')].concat(deckNames(c, k)).map(function (u) {
+      return pic(u.replace(/^img\//, '').replace(/\.webp$/, ''));
+    }).join('') + '</div></div>';
+  }
   function details(c, k) {
+    if (c.open === 'gallery') return galleryHtml(c, k);
     var slug = c.parts[k], p = bySlug[slug] || {};
     var roles = (p.role || '').split(' · ').filter(function (r) { return r && r !== '개인 작업'; });
     var h = p.bar === false ? '' :   // bar: false = no black bar (the acting reel, 11/29 user)
@@ -454,7 +464,7 @@
     var gut = (sc.offsetWidth - sc.clientWidth) / 2 + 'px';
     s.setProperty('--gut', gut); if (o.flip) o.flip.style.setProperty('--gut', gut);
     if (phoneMq && phoneMq.matches) { s.left = s.top = s.width = s.height = ''; fitRow(o); return; }
-    var r = o.card.getBoundingClientRect(), ar = r.width / r.height, m = 28;
+    var r = ((o.c.shape && cardFor(o.c.shape)) || o.card).getBoundingClientRect(), ar = r.width / r.height, m = 28;
     var w = Math.min(o.el.clientWidth - 2 * m, (o.el.clientHeight - 2 * m) * ar), h = w / ar;
     s.left = Math.round((o.el.clientWidth - w) / 2) + 'px'; s.top = Math.round((o.el.clientHeight - h) / 2) + 'px';
     s.width = Math.round(w) + 'px'; s.height = Math.round(h) + 'px';
@@ -482,13 +492,14 @@
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-labelledby', 'd-title');
-    var inner = unfold ? '' : '<h2 class="d-name" id="d-title">' + esc(heroName(c, k)) + '</h2><div class="d-body">' + details(c, k) + '</div>';
+    var bare = c.open === 'gallery';   // the Drawing window shows no name, only the pictures (12/12 user); screen readers still get it
+    var inner = unfold ? '' : '<h2 class="d-name' + (bare ? ' d-sr' : '') + '" id="d-title">' + esc(heroName(c, k)) + '</h2><div class="d-body">' + details(c, k) + '</div>';
     var shut = '<button class="d-close" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     el.innerHTML = unfold
       ? '<div class="d-bg"></div><div class="d-panel"><h2 class="d-name d-sr" id="d-title">' + esc(heroName(c, k)) + '</h2>' +
         '<div class="d-deck">' + deckHtml(c, k) + '</div>' + shut + '</div><div class="d-fly" aria-hidden="true"></div>'
       : '<div class="d-bg"></div><div class="d-panel"><div class="d-scroll">' + inner + '</div>' + shut + '</div>' +
-        '<div class="d-flip" aria-hidden="true"><div class="d-spin"><div class="d-front"></div><div class="d-back"><p class="d-name">' + esc(heroName(c, k)) + '</p></div></div></div>';
+        '<div class="d-flip" aria-hidden="true"><div class="d-spin"><div class="d-front"></div><div class="d-back">' + (bare ? '' : '<p class="d-name">' + esc(heroName(c, k)) + '</p>') + '</div></div></div>';
     [].forEach.call(el.querySelectorAll('.d-name'), function (n) { nameTo(n, c, k); });
     document.body.appendChild(el);
     initDress(el, (bySlug[c.parts[k]] || {}).dressup);
