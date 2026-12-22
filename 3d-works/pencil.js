@@ -4,7 +4,7 @@ const pen=sheet.getContext('2d');
 const page=document.documentElement;
 const film=document.querySelector('#screening');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const artwork='nav,a,button,dialog,.hero,.model,.motion,.film,.still,.rig-stage,.seg,img,video';
+const content='nav,a,button,dialog,h1 span,h2,dt,dd,p,.hero,.model,.motion,.film,.still,.rig-stage,.seg,img,video';
 let scale=0,origin=0,tip=null,graphite;
 
 function makeGraphite(){
@@ -28,7 +28,7 @@ function lift(){tip=null}
 document.addEventListener('click',event=>{
   if(event.button!==0||!event.detail||event.defaultPrevented||film.open)return;
   if((event.pointerType&&event.pointerType!=='mouse')||event.sourceCapabilities?.firesTouchEvents)return;
-  if(event.target.closest(artwork)||window.getSelection()?.isCollapsed===false)return;
+  if(event.target.closest(content)||window.getSelection()?.isCollapsed===false)return;
   lift();
   page.classList.toggle('pencil-off');
 },{capture:true});
