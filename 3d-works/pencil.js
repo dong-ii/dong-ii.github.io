@@ -1,5 +1,6 @@
 // Draw on the paper, behind all artwork. Only the visible sheet is ever stored.
 const sheet=document.querySelector('#pencil');
+const pencilButton=document.querySelector('#pencil-toggle');
 const pen=sheet.getContext('2d');
 const page=document.documentElement;
 const film=document.querySelector('#screening');
@@ -24,13 +25,24 @@ function makeGraphite(){
 
 function lift(){tip=null}
 
-// The paper toggles the pencil. Gallery controls and drags keep their own actions.
+function setPencil(active){
+  lift();
+  page.classList.toggle('pencil-off',!active);
+  pencilButton.setAttribute('aria-pressed',String(active));
+}
+function togglePencil(){
+  if(!pen||reduced.matches||film.open)return;
+  setPencil(page.classList.contains('pencil-off'));
+}
+pencilButton.addEventListener('click',togglePencil);
+pencilButton.hidden=!pen;
+
+// The paper and button share one mode. Gallery controls keep their own actions.
 document.addEventListener('click',event=>{
   if(event.button!==0||!event.detail||event.defaultPrevented||film.open)return;
   if((event.pointerType&&event.pointerType!=='mouse')||event.sourceCapabilities?.firesTouchEvents)return;
   if(event.target.closest(content)||window.getSelection()?.isCollapsed===false)return;
-  lift();
-  page.classList.toggle('pencil-off');
+  togglePencil();
 },{capture:true});
 
 function sizeSheet(){
@@ -95,7 +107,7 @@ function draw({clientX:x,clientY:y}){
 
 window.addEventListener('pointermove',event=>{
   if(!pen||event.pointerType!=='mouse'||page.classList.contains('pencil-off')||
-     reduced.matches||film.open||event.target.closest('nav'))return lift();
+     reduced.matches||film.open||event.target.closest('nav,#pencil-toggle'))return lift();
   if(!scale)sizeSheet();
   scrollSheet();
   const points=event.getCoalescedEvents?.();
@@ -109,6 +121,6 @@ page.addEventListener('pointerleave',lift);
 document.addEventListener('pointercancel',lift);
 film.addEventListener('close',lift);
 reduced.addEventListener('change',()=>{
-  lift();
+  setPencil(false);
   if(pen)pen.clearRect(0,0,sheet.width,sheet.height);
 });
